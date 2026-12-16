@@ -9,7 +9,7 @@ PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 # all periodicals before the date of interest
 WITH %periodicals AS {
-  # set date of interest
+  # set date of interest: xsd:dateTime doesn't work as expected
   VALUES ?dateOfInterest { "1930-01-01"^^xsd:dateTime }.
   # select publication languages
   VALUES ?lang {
