@@ -7,28 +7,26 @@ PREFIX schema: <http://schema.org/>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX medium: <http://www.wikidata.org/entity/Q1002697>    # set a publication type: periodicals (wd:Q1002697), newspapers (wd:Q11032)
+# all periodicals before the date of interest
+WITH %periodicals AS {
+  # select publication languages
+  VALUES ?lang {
+    wd:Q7850              # Chinese
+    }.
+  ?periodical wdt:P31/wdt:P279* medium: ;       # limit to medium
+             (wdt:P571 | wdt:P580) ?dateOnset ; # potentially add wdt:P577
+              wdt:P407/wdt:P279* ?lang.         # limit by publication language
+  # limit to titles published before a specific date
+  FILTER(YEAR(?dateOnset) <= 1949).
+}
 SELECT DISTINCT
   ?coords #?pubPlaceLabel
   (URI( CONCAT ("https://reasonator.toolforge.org/?&q=",
     strAfter(str(?periodical), str(wd:) ))) AS ?item)     # link to item on Reasonator
   (CONCAT(?titleStr, ": ", ?periodicalDesc) AS ?itemLabel) # construct a label for the item
   ?imgPeriodical
-# all periodicals before the date of interest
-WITH {
-  SELECT DISTINCT
-    ?periodical ?dateOnset
-  WHERE {
-    VALUES ?dateOfInterest {"1949-01-01"^^xsd:dateTime }. # set a date of interest
-    ?periodical wdt:P31/wdt:P279* medium: ;              # limit to medium
-              (wdt:P571 | wdt:P580) ?dateOnset.
-    ?periodical wdt:P407/wdt:P279* wd:Q7850 .            # limit by publication language (Arabic = Q13955)
-    FILTER(?dateOnset < ?dateOfInterest) .               # published before a specific date
-  }
-  ORDER BY ?dateOnset
-  LIMIT 4000
-} as %periodicals
 WHERE {
-    INCLUDE %periodicals
+    { SELECT DISTINCT ?periodical ?dateOnset WHERE { INCLUDE %periodicals } }
     # retrieve more properties: locations
     OPTIONAL{
       ?periodical (wdt:P291|wdt:P159|wdt:P276 ) ?pubPlace.
@@ -36,7 +34,7 @@ WHERE {
     OPTIONAL { ?periodical wdt:P18 ?imgPeriodical.}
     # get labels and descriptions
     SERVICE wikibase:label {
-      bd:serviceParam wikibase:language "zh, [AUTO_LANGUAGE], en".
+      bd:serviceParam wikibase:language "ar, [AUTO_LANGUAGE]".
       ?periodical rdfs:label ?periodicalLabel;
           schema:description ?periodicalDesc.
       ?pubPlace rdfs:label ?pubPlaceLabel.
@@ -50,4 +48,4 @@ WHERE {
          ?periodicalLabel) AS ?titleStr).
 }
 ORDER BY ?dateOnset
-LIMIT 5000
+LIMIT 10000
