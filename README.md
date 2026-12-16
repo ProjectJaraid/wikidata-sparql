@@ -3,7 +3,7 @@ title: "SPARQL queries for Project Jarāʾid"
 subtitle: "Readme"
 description: |
    SPARQL for querying Wikidata for mostly Arabic periodicals
-date: 2026-07-15
+date: 2026-12-16
 author: 
   - name: Till Grallert
     institute: 
@@ -36,6 +36,8 @@ tags:
 
 This repository contains a set of SPARQL queries for querying Wikidata for periodicals. Formal documentation is sorely missing, but the workflow and tool chain has been described in some detail in <https://doi.org/10.5281/zenodo.14112647>.
 
+Note that the current queries work on v1 of the Wikidata backend (based on Blazegraph) and need to be adopted to v2 (based on Qlever), which will become the default for the Wikidata SPARQL endpoint in spring 2027 ([documentation on Wikidata](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate)). Wikidata offers a [CLI tool] for automated rewrites.
+
 # This repo
 ## structure
 
@@ -60,3 +62,5 @@ All queries are provided in two forms:
 2. the URL for the embedded SPARQL query to executed on load on the Wikidata SPARQL endpoint. These files end in `.txt`. They are necessitated by a character limit in Wikidata's link shortener of 2000 characters and the volatility of <https://query-chest.toolforge.org/.
 
 The general documentation of the SPARQL queries in this repository can be found [here](docs/queries.md). A list of queries, including screenshots of the results, is provided in a [separate file](docs/queries_list.md).
+
+[CLI tool]: https://gitlab.wikimedia.org/repos/wikidata-platform/wikidata-query-rewriter
