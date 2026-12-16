@@ -1,5 +1,11 @@
 #title: Global periodicals: most prevalent languages
 #defaultView:BubbleChart
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 SELECT DISTINCT
   ?lang ?langLabel (COUNT (DISTINCT ?periodical) as ?count)
 WITH {
@@ -23,6 +29,12 @@ WHERE {
 }
 GROUP BY ?lang ?langLabel
 #HAVING(?count > 50) # set a threshold
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 ORDER BY DESC(?count)
 LIMIT 50
 # https://w.wiki/ArRb

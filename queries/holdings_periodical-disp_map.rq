@@ -1,5 +1,11 @@
 #title: Holdings of a specific title
 #defaultView:Map{"hide":["?coords"], "markercluster":"true"}
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX periodical: <http://www.wikidata.org/entity/Q286468>    # select a periodical
 SELECT DISTINCT
   ?coords

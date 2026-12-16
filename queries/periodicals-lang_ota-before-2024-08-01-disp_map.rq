@@ -1,5 +1,11 @@
 #title: The Ottoman and Turkish Periodical Press until 1930 (items present before 1 Aug 2024)
-#defaultView:Map{"hide":["?coords"], "markercluster": "true"}
+#defaultView:Map
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 SELECT DISTINCT
   ?coords #?pubPlaceLabel
   (URI(str(?periodical)) as ?item) # link to the wikidata item
