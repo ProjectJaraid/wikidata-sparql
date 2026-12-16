@@ -63,4 +63,13 @@ All queries are provided in two forms:
 
 The general documentation of the SPARQL queries in this repository can be found [here](docs/queries.md). A list of queries, including screenshots of the results, is provided in a [separate file](docs/queries_list.md).
 
+# TO DO
+## rewrite for Qlever endpoint
+
+- [x]: add namespaces
+- [ ]: check why `FILTER(?dateOnset < "1930-01-01"^^xsd:dateTime)` doesn't work. This seemingly depends on the data type declaration
+- [ ]: unify all `bd:serviceParam wikibase:language` statements
+
+ <!--  -->
+
 [CLI tool]: https://gitlab.wikimedia.org/repos/wikidata-platform/wikidata-query-rewriter
