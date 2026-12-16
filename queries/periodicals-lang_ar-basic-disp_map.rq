@@ -1,4 +1,4 @@
-#title: الصحافة العربية حتى سنة ١٩٣٠
+#title: الصحافة العربية
 #defaultView:Map{"hide":["?coords"], "markercluster": "true"}
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -54,4 +54,4 @@ WHERE {
          ?periodicalLabel) AS ?titleStr).
 }
 ORDER BY ?dateOnset
-LIMIT 5000
+LIMIT 10000
