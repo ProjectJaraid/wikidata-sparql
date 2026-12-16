@@ -53,7 +53,6 @@ WITH %status AS {
     ?url.}
     }
     BIND ( IF (BOUND (?collection), "x", "" )  as ?inLibrary )
-    # somehow this does not return any x's
     BIND ( IF (BOUND (?url), "x", "" )  as ?digitised )
 }
 SELECT DISTINCT
@@ -64,7 +63,7 @@ SELECT DISTINCT
   WHERE {
     { SELECT DISTINCT
         ?periodical ?dateOnset
-        ?inLibrary ?inLibrary
+        ?inLibrary ?digitised
       WHERE { INCLUDE %status } }
        # retrieve more properties: locations
     OPTIONAL{?periodical (wdt:P291|wdt:P159|wdt:P276 ) ?pubPlace.}
